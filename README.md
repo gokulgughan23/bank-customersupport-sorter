@@ -1,4 +1,4 @@
-# Small Beats Big: Banking Support Intent Classification
+# Banking Support Intent Classification
 
 Can a small open model, fine-tuned on a cheap GPU, sort banking customer messages as well as much bigger models?
 
@@ -12,11 +12,12 @@ Everything runs on a single **NVIDIA T4 GPU** on Google Colab Pro.
 
 All scores are on the same **validation set of 500 messages**. I'm keeping the official test set (3,080 messages) locked away until the final evaluation.
 
-| # | Model | Training data | Val accuracy | Notes |
+| Notebook | Model | Training data | Val accuracy | Notes |
 |---|---|---|---|---|
-| 01 | Qwen2.5-1.5B-Instruct, prompted only | none | **35.8%** | about 9% of answers were made-up labels |
-| 02 | Qwen2.5-1.5B-Instruct + LoRA fine-tune | original train | **88.4%** | 28.6 min on a T4, 1 epoch |
-| 03 | Sentence embeddings + logistic regression | original train | **92.6%** | trains in seconds on a CPU |
+| 02 | Qwen2.5-1.5B-Instruct, prompted only | none | **35.8%** | about 9% of answers were made-up labels |
+| 03 | Qwen2.5-1.5B-Instruct + LoRA fine-tune | original train | **88.4%** | 28.6 min on a T4, 1 epoch |
+| 05 | Qwen2.5-1.5B-Instruct + LoRA fine-tune | cleaned train | **88.4%** | same settings, only the data changed |
+| 04 | Sentence embeddings + logistic regression | original train | **92.6%** | trains in seconds on a CPU |
 | 04 | Sentence embeddings + logistic regression | cleaned train | **93.0%** | after fixing 61 label errors |
 
 For reference, the best published results on Banking77 are around 93–94% (on the official test set).
@@ -26,7 +27,10 @@ For reference, the best published results on Banking77 are around 93–94% (on t
 1. **Fine-tuning made a huge difference.** The same 1.5B model went from 35.8% to 88.4% after one epoch of LoRA training, and I only trained 1.18% of its parameters.
 2. **The simplest model won.** Logistic regression on sentence embeddings beat my fine-tuned LLM by 4.2 points, and it trains in seconds without a GPU. I didn't expect that, and it changed how I think about picking models.
 3. **Banking77 has real label errors.** Using cleanlab plus a manual review, I found and fixed 61 mislabeled training examples and dropped 24 that were too ambiguous to label.
-4. **Fixing them barely changed accuracy** (+0.4 points, which is within noise). So wrong training labels weren't the main problem. Most remaining mistakes come from intents that mean almost the same thing, like `card_arrival` vs. `card_delivery_estimate` or `top_up_failed` vs. `pending_top_up`.
+4. **Fixing them didn't help either model.** Logistic regression went up 0.4 points (within noise), and Qwen didn't change at all (88.4% → 88.4%). So wrong training labels weren't the main problem. Most remaining mistakes come from intents that mean almost the same thing, like `card_arrival` vs. `card_delivery_estimate` or `top_up_failed` vs. `pending_top_up`.
+5. **Logistic regression's lead is real, not luck.** On the 41 val messages where the two models disagree, logistic regression is right 32 times and Qwen 9 times.
+6. **The two models make different mistakes.** If I could always pick whichever one is right, accuracy would be 94.8%, higher than either model alone.
+7. **The validation set has label errors too.** In 19 of the 26 messages both models get "wrong," they give the same answer, and it often looks more correct than the label. So both models are probably a bit better than their scores show.
 
 ---
 
@@ -74,6 +78,26 @@ Here I kept the model fixed and only changed the **data**, to see whether better
 
 This lines up with earlier research on label noise in this dataset ([Ying & Thomas, 2022, *Label Errors in BANKING77*](https://aclanthology.org/2022.insights-1.19)).
 
+### Notebook 05: Qwen on the cleaned data
+[`notebooks/05_qwen_clean_data.ipynb`](notebooks/05_qwen_clean_data.ipynb)
+
+Logistic regression beat Qwen, so here I tried to find out why.
+
+1. **Retrained Qwen on the cleaned data** with exactly the Notebook 03 settings: same model, LoRA, prompt, learning rate, seed and 1 epoch. The only change was the training data. I deliberately didn't train 3 epochs and just look at epoch 1, because the learning rate schedule depends on the total number of epochs, so that would have been a hidden second change. Training took 32.8 minutes.
+2. **Result: 88.4%, exactly the same as before.** The only difference was that it never made up a label (100% real labels vs. 99.8%).
+3. **Compared both models message by message** on the same 500 val messages (both trained on the cleaned data):
+
+| | Count |
+|---|---|
+| Both right | 433 |
+| Only Qwen right | 9 |
+| Only logistic regression right | 32 |
+| Neither right | 26 |
+
+- **Logistic regression's wins** are mostly inside the overlapping intent groups: transfer status, top-ups, exchange rate (card vs. cash withdrawal) and card arrival vs. delivery estimate.
+- **Some "wins" on both sides are on questionable labels**, so part of logistic regression's edge may come from matching how this dataset's annotators tended to label similar wordings.
+- **Val has the same label errors I fixed in train.** For example, *"my card was frozen due to putting in the wrong pin too much"* is labeled `declined_cash_withdrawal` in val, where both models say `pin_blocked`. I'd fixed that exact mistake in the training data.
+
 ---
 
 ## What I learned
@@ -90,15 +114,20 @@ This lines up with earlier research on label noise in this dataset ([Ying & Thom
 - **LoRA** makes fine-tuning possible on a small GPU by training small add-on layers rather than the whole model.
 - **Always compare against a simple baseline.** If I hadn't tried logistic regression, I would have assumed the LLM was the best option.
 - **Change one thing at a time.** Keeping the model fixed and changing only the data let me say exactly what caused each change in accuracy.
+- **Watch for hidden changes.** Training 3 epochs and looking at the epoch 1 checkpoint sounds like the same thing as a 1-epoch run, but it isn't: the learning rate schedule is different. A fair comparison has to match those details too.
+- **The right model depends on the task.** For a fixed list of labels with lots of examples, a simple classifier was better and far cheaper. An LLM would earn its place when the task needs more than picking a label, like pulling out details, writing a reply or handling labels that change often.
 
 **About running experiments honestly**
 - **Keep the test set locked away** until the very end, and make every decision on the validation set.
 - **Small differences can be noise.** With 500 examples, ±2 points can be luck, so +0.4 isn't a real improvement.
 - **A negative result is still a result.** "Cleaning the labels didn't help much" told me where the real problem is: overlapping intents.
+- **Compare on the disagreements.** Two overall scores can't tell you if a gap is real. Looking only at the messages where the models disagree (32 vs. 9) can.
+- **Look at the actual mistakes.** Reading the messages both models got "wrong" showed that many were really label errors in the validation set.
 
 **Mistakes I made (and fixed)**
 - I reran one cell three times and silently deleted 1,500 rows. Now I always use **Restart and Run All**.
 - I left a Colab GPU running for 4 hours by accident. Now I end the runtime ("Colab: Remove Server" in VS Code) whenever I step away.
+- I wrote a notebook that loaded CSVs from GitHub before I had actually pushed them, and got a 404 error. Now I check the files are on GitHub before running.
 
 ---
 
@@ -118,7 +147,8 @@ bank-customersupport-sorter/
 │   ├── 01_prepare_data.ipynb
 │   ├── 02_before_finetune.ipynb
 │   ├── 03_finetune.ipynb
-│   └── 04_data_audit.ipynb
+│   ├── 04_data_audit.ipynb
+│   └── 05_qwen_clean_data.ipynb
 └── README.md
 ```
 
@@ -126,18 +156,7 @@ bank-customersupport-sorter/
 
 1. Open a notebook in Google Colab, or in VS Code with the [Colab extension](https://marketplace.visualstudio.com/items?itemName=Google.colab), and connect to a **T4 GPU** runtime.
 2. Run the notebooks in order. Each one loads its data straight from this repo, so the only setup is the `pip install` in the first cell.
-3. Notebook 03 needs a Hugging Face token to upload the trained adapter.
+3. Notebooks 03 and 05 need a Hugging Face token to upload the trained adapters.
 
 **Tools I used:** Python, pandas, scikit-learn, Unsloth, Hugging Face Transformers/TRL, PEFT (LoRA), sentence-transformers, cleanlab.
 
----
-
-## What's next
-
-- [ ] Retrain Qwen on the cleaned data, and check whether it memorized the 61 wrong labels it was originally trained on
-- [ ] Compare Qwen and logistic regression message by message: which does each one get right?
-- [ ] Train Qwen for 2–3 epochs
-- [ ] Data-size experiment: 100 / 1,000 / all training examples
-- [ ] Compare against a frontier model and work out cost per million messages
-- [ ] Final evaluation on the untouched test set
-- [ ] Serve the best model through an API and a live Gradio demo
