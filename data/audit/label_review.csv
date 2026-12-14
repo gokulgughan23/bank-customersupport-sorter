@@ -1,0 +1,113 @@
+rank,row,text,current_label,suggested,confidence,decision,new_label,decided_by
+1,4212,"i am not a premium customer but i want a virtual card, how do i get it",disposable_card_limits,getting_virtual_card,0.93,A,getting_virtual_card,Gokul
+2,4814,i entered my pin in wrong and got it frozen. how many tries do i have,declined_cash_withdrawal,pin_blocked,0.98,A,pin_blocked,Gokul
+3,440,Does the fee for exchange change?,card_payment_wrong_exchange_rate,exchange_charge,0.96,A,exchange_charge,Gokul
+4,7230,What currencies can I use to top up my account?,transfer_into_account,supported_cards_and_currencies,0.96,A,supported_cards_and_currencies,Gokul
+5,1411,Can you tell me the status of my new card?,lost_or_stolen_card,card_arrival,0.91,A,card_arrival,Gokul
+6,5361,"I'm trying to move money from my account to elsewhere, but it's giving me an error message.",declined_transfer,beneficiary_not_allowed,0.96,B,,Gokul
+7,5342,Why did my payment get declined?,declined_transfer,declined_card_payment,0.95,B,,Claude
+8,5043,My cards were stolen,lost_or_stolen_phone,lost_or_stolen_card,0.88,A,lost_or_stolen_card,Claude
+9,6280,Where is my money transfer?,transfer_timing,balance_not_updated_after_bank_transfer,0.76,B,,Claude
+10,1812,Can third party fees affect a transfer?,top_up_by_bank_transfer_charge,transfer_fee_charged,0.98,B,,Claude
+11,1582,Where do I find PIN for my card?,pin_blocked,get_physical_card,0.94,A,get_physical_card,Claude
+12,4555,There is a payment I don't recognise!,direct_debit_payment_not_recognised,card_payment_not_recognised,0.98,B,,Claude
+13,8574,Please provide currency exchange rates,exchange_charge,exchange_rate,0.87,A,exchange_rate,Claude
+14,6414,"I would like to make a purchase, however my card has been declined. I would like to ask the reason for this. The past two weeks, the card has been working fine.",reverted_card_payment?,declined_card_payment,0.76,A,declined_card_payment,Claude
+15,7195,Why can I not transfer money into my account?,transfer_into_account,beneficiary_not_allowed,0.85,C,,Claude
+16,3679,How to verify my identity,why_verify_identity,verify_my_identity,0.87,A,verify_my_identity,Claude
+17,5787,Can you explain why my payment is still pending?,pending_transfer,pending_card_payment,0.97,B,,Claude
+18,71,maximum how many days get the courier?,card_arrival,card_delivery_estimate,0.91,A,card_delivery_estimate,Claude
+19,4727,Is my card actually working? It's the first time I tried using it,declined_cash_withdrawal,card_not_working,0.7,A,card_not_working,Claude
+20,8117,My credit card transaction was declined for a loan payment.  Can you tell me why?,top_up_failed,declined_card_payment,0.79,B,,Claude
+21,7035,Am I allowed to use different currencies?,receiving_money,fiat_currency_support,0.87,A,fiat_currency_support,Claude
+22,5371,"please help me with this transfer, for some reason i can't transfer to a cryptocurency account",declined_transfer,beneficiary_not_allowed,0.96,A,beneficiary_not_allowed,Claude
+23,9203,how do I get top up to work for my card,apple_pay_or_google_pay,topping_up_by_card,0.72,A,topping_up_by_card,Claude
+24,1896,My money hasn't been deposited yet. When will it be?,pending_top_up,balance_not_updated_after_cheque_or_cash_deposit,0.92,B,,Claude
+25,8282,My transfer is pending too long.,balance_not_updated_after_bank_transfer,pending_transfer,0.78,A,pending_transfer,Claude
+26,6453,Card payment has be declined.,reverted_card_payment?,declined_card_payment,0.91,A,declined_card_payment,Claude
+27,5281,I have a problem with a transfer. It didn't work. Can you tell me why?,declined_transfer,failed_transfer,0.9,C,,Claude
+28,7872,The amount of cash I requested to withdrawal did not match what I received when exchanged,wrong_exchange_rate_for_cash_withdrawal,wrong_amount_of_cash_received,0.92,C,,Claude
+29,8157,Looks like my top-up has been cancelled,top_up_failed,top_up_reverted,0.95,A,top_up_reverted,Claude
+30,3100,My automatic top-up was unsuccessful,top_up_reverted,top_up_failed,0.83,A,top_up_failed,Claude
+31,976,How long will I have to wait for my new card?,card_delivery_estimate,card_arrival,0.85,C,,Claude
+32,5306,What went wrong with my transfer?,declined_transfer,failed_transfer,0.89,C,,Claude
+33,3611,what I need to verify my account,why_verify_identity,verify_my_identity,0.85,A,verify_my_identity,Claude
+34,8998,"Why did I get charged a fee, I thought it was free?",cash_withdrawal_charge,card_payment_fee_charged,0.89,B,,Claude
+35,3034,Why won't my top up go through?,top_up_reverted,pending_top_up,0.53,A,top_up_failed,Claude
+36,2830,"If I want to topup by card, how do I do it?",supported_cards_and_currencies,topping_up_by_card,0.81,A,topping_up_by_card,Claude
+37,44,Is there a way I can get my card expedited?,card_arrival,card_delivery_estimate,0.61,B,,Claude
+38,1936,I added money to the card but the transaction didn't go through,pending_top_up,top_up_failed,0.47,A,top_up_failed,Claude
+39,7625,I tried to deposit a cheque into my account and it is not letting me.,top_up_by_cash_or_cheque,balance_not_updated_after_cheque_or_cash_deposit,0.9,C,,Claude
+40,6932,Does it cost anything to buy something from another country? Like is there going to be hidden transfer fees or currency conversion fees?,transfer_fee_charged,exchange_charge,0.89,A,exchange_charge,Claude
+41,2700,What is the time for a transfer?,transfer_not_received_by_recipient,transfer_timing,0.77,A,transfer_timing,Claude
+42,3458,I think my card is being used by someone else to make purchases that I didn't authorize! I checked my account and see that there have been quite a few purchases over the last two days that I have no idea where they came from. We need to freeze my card now! And I need to find a way to get my money back.,card_payment_not_recognised,compromised_card,0.83,B,,Claude
+43,4783,What was the cause for my card to be declined?,declined_cash_withdrawal,declined_card_payment,0.82,A,declined_card_payment,Claude
+44,1931,The top-up is broken.,pending_top_up,top_up_failed,0.8,A,top_up_failed,Claude
+45,745,My account says I have money but I withdrew it in cash.,pending_cash_withdrawal,cash_withdrawal_not_recognised,0.87,C,,Claude
+46,7991,can i get a virtual card,get_disposable_virtual_card,getting_virtual_card,0.9,A,getting_virtual_card,Claude
+47,8320,How long does it take for money to reach my account?,balance_not_updated_after_bank_transfer,transfer_timing,0.89,A,transfer_timing,Claude
+48,6956,I was charge a fee that I wasn't told about,transfer_fee_charged,card_payment_fee_charged,0.89,B,,Claude
+49,7877,I believe my exchange rate is incorrect,wrong_exchange_rate_for_cash_withdrawal,card_payment_wrong_exchange_rate,0.92,B,,Claude
+50,4301,My card was stolen and used to make several purchases. Please freeze my card so no one can use it.,compromised_card,lost_or_stolen_card,0.77,C,,Claude
+51,5808,I made a transfer recently but it has not changed on my dashboard.,pending_transfer,balance_not_updated_after_bank_transfer,0.91,B,,Claude
+52,4904,When will the transaction go through?,pending_card_payment,transfer_not_received_by_recipient,0.7,C,,Claude
+53,5744,How long will the transfer take?,pending_transfer,transfer_timing,0.77,A,transfer_timing,Claude
+54,3000,Has my top-up gone through?,top_up_reverted,pending_top_up,0.79,A,pending_top_up,Claude
+55,8681,Where can i top my card for free?,top_up_by_card_charge,topping_up_by_card,0.76,C,,Claude
+56,92,What is the expected delivery date of my card?,card_arrival,card_delivery_estimate,0.93,A,card_delivery_estimate,Claude
+57,6323,Why hasn't the transfer shown up in my account yet?,transfer_timing,balance_not_updated_after_bank_transfer,0.68,A,balance_not_updated_after_bank_transfer,Claude
+58,3043,What is the status of my top up?,top_up_reverted,pending_top_up,0.75,A,pending_top_up,Claude
+59,1870,What happened to my Top-Up? It's not reflected.,pending_top_up,top_up_reverted,0.82,C,,Claude
+60,8119,I requested for a top-up but it has not reflected,top_up_failed,pending_top_up,0.71,A,pending_top_up,Claude
+61,8654,how should i add money to my card,top_up_by_card_charge,supported_cards_and_currencies,0.41,A,topping_up_by_card,Claude
+62,7912,Whats wrong with my currency exchange?,wrong_exchange_rate_for_cash_withdrawal,card_payment_wrong_exchange_rate,0.8,B,,Claude
+63,2741,How can I top up my card with another card?,supported_cards_and_currencies,topping_up_by_card,0.68,A,topping_up_by_card,Claude
+64,6213,Why do I need to verify my funds?,verify_source_of_funds,why_verify_identity,0.83,C,,Claude
+65,1767,Do you charge anything for topping up?,top_up_by_bank_transfer_charge,top_up_by_card_charge,0.89,B,,Claude
+66,3601,which identity details are required,why_verify_identity,verify_my_identity,0.88,A,verify_my_identity,Claude
+67,3119,I am unable to use my top-up on the app. Could you explain this to me?,top_up_reverted,top_up_failed,0.73,B,,Claude
+68,1804,Does it cost me to add cash?,top_up_by_bank_transfer_charge,top_up_by_card_charge,0.74,B,,Claude
+69,3805,What do I need to bring for identification?,unable_to_verify_identity,verify_my_identity,0.86,A,verify_my_identity,Claude
+70,3028,Why didn't my top up work?,top_up_reverted,top_up_failed,0.87,A,top_up_failed,Claude
+71,4200,Where can I use a disposable card?,disposable_card_limits,get_disposable_virtual_card,0.84,C,,Claude
+72,102,Could you send me and up date on the arrival of my card?,card_arrival,card_delivery_estimate,0.87,C,,Claude
+73,3754,What do I have to do to prove my identity?,unable_to_verify_identity,verify_my_identity,0.9,A,verify_my_identity,Claude
+74,2589,How long will it take for my transfer to arrive?,transfer_not_received_by_recipient,transfer_timing,0.74,A,transfer_timing,Claude
+75,5550,I'm not sure why my card didn't work,declined_card_payment,card_not_working,0.86,A,card_not_working,Claude
+76,6515,Why wasn't my payment accepted by the app,reverted_card_payment?,declined_card_payment,0.7,A,declined_card_payment,Claude
+77,3106,Why did my top-up not go through?,top_up_reverted,top_up_failed,0.64,A,top_up_failed,Claude
+78,3023,The app declined my top up. What did I do wrong?,top_up_reverted,top_up_failed,0.89,A,top_up_failed,Claude
+79,7836,Why is the exchange rate different than expected on my transaction?,wrong_exchange_rate_for_cash_withdrawal,card_payment_wrong_exchange_rate,0.89,A,card_payment_wrong_exchange_rate,Claude
+80,6730,Why was my transfer stopped ?,beneficiary_not_allowed,failed_transfer,0.82,B,,Claude
+81,1882,Is my top up not working?,pending_top_up,top_up_failed,0.79,A,top_up_failed,Claude
+82,68,How long will it take for me to get my card?,card_arrival,card_delivery_estimate,0.87,A,card_delivery_estimate,Claude
+83,5815,"It seems like I have been waiting forever for this international transfer. Why is it taking so long? C'mon, it's 2018, things happen at a click of a button. All of the account information is correct, so how long will this take?",pending_transfer,transfer_timing,0.48,C,,Claude
+84,5374,I have been trying to make a transfer and it won't go through. I have checked all the receipts and its all correct but still won't let me do it.,declined_transfer,beneficiary_not_allowed,0.54,C,,Claude
+85,3086,I topped up but the app declined it,top_up_reverted,top_up_failed,0.77,A,top_up_failed,Claude
+86,8845,I just got my card and cannot get it to work.,activate_my_card,card_not_working,0.76,C,,Claude
+87,1750,why do you charge for transfers?,top_up_by_bank_transfer_charge,transfer_fee_charged,0.8,A,transfer_fee_charged,Claude
+88,1048,what is the leadtime for a new card to show up in the mail?,card_delivery_estimate,card_arrival,0.82,C,,Claude
+89,965,I'm worried my card might be lost in the mail? How long does it usually take to arrive?,card_delivery_estimate,card_arrival,0.82,C,,Claude
+90,1762,For topping-up is there a charge?,top_up_by_bank_transfer_charge,top_up_by_card_charge,0.83,B,,Claude
+91,5384,"Why are all my transfers failing?  I have the details right and they won't complete.  I've been trying all day and they still won't go through, this is URGENT, please help.",declined_transfer,failed_transfer,0.84,A,failed_transfer,Claude
+92,5380,"i have tried everything to complete a transfer but can't, what should i do next",declined_transfer,failed_transfer,0.82,C,,Claude
+93,3016,How come I can't put money in my top up account?,top_up_reverted,top_up_failed,0.54,A,top_up_failed,Claude
+94,1956,What is wrong with my top-up?,pending_top_up,top_up_failed,0.71,A,top_up_failed,Claude
+95,8283,Why isn't the transferred money there?,balance_not_updated_after_bank_transfer,transfer_not_received_by_recipient,0.7,C,,Claude
+96,1913,Did I do something incorrectly? Where is my top-up?,pending_top_up,top_up_reverted,0.61,C,,Claude
+97,6845,How much do I have to pay if I want to transfer money?,transfer_fee_charged,top_up_by_bank_transfer_charge,0.74,C,,Claude
+98,5304,My recent transfer didn't go through - why not?,declined_transfer,failed_transfer,0.58,C,,Claude
+99,2762,I want to use a payment card to top up my account. How can I do this?,supported_cards_and_currencies,topping_up_by_card,0.5,A,topping_up_by_card,Claude
+100,520,"When I was traveling abroad, the exchange rate was applied wrong.",card_payment_wrong_exchange_rate,wrong_exchange_rate_for_cash_withdrawal,0.83,C,,Claude
+101,951,Can I get my card fast tracked?,card_delivery_estimate,card_arrival,0.67,B,,Claude
+102,6869,Will I be charged for transfers?,transfer_fee_charged,top_up_by_bank_transfer_charge,0.81,C,,Claude
+103,5786,What is the average pending time for a transaction?,pending_transfer,pending_card_payment,0.54,B,,Claude
+104,3722,Unsure how to provide my identity.,unable_to_verify_identity,verify_my_identity,0.7,A,verify_my_identity,Claude
+105,1752,What is the charge to make a transfer,top_up_by_bank_transfer_charge,transfer_fee_charged,0.78,A,transfer_fee_charged,Claude
+106,8228,How long does transfers take?,balance_not_updated_after_bank_transfer,transfer_timing,0.54,A,transfer_timing,Claude
+107,6688,Why does my transfer keep generating an error message?,beneficiary_not_allowed,failed_transfer,0.73,B,,Claude
+108,6789,Hi i received an error message informing me about the transaction failure. I have done the money transfer before and it never failed. Please let me know what is the issue this time.,beneficiary_not_allowed,failed_transfer,0.65,B,,Claude
+109,8260,"Although I transferred some money, it has not as of yet, arrived.",balance_not_updated_after_bank_transfer,transfer_not_received_by_recipient,0.6,A,transfer_not_received_by_recipient,Claude
+110,5553,Why isn't my card working? I was pumped to use my new card but it keeps getting declined. Help please.,declined_card_payment,card_not_working,0.46,C,,Claude
+111,30,How long does it take for a new card to ship?,card_arrival,card_delivery_estimate,0.58,A,card_delivery_estimate,Claude
+112,3642,How does identity check work?,why_verify_identity,verify_my_identity,0.57,A,verify_my_identity,Claude
