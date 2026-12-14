@@ -14,9 +14,9 @@ All scores are on the same **validation set of 500 messages**. I'm keeping the o
 
 | # | Model | Training data | Val accuracy | Notes |
 |---|---|---|---|---|
-| 02 | Qwen2.5-1.5B-Instruct, prompted only | none | **35.8%** | about 9% of answers were made-up labels |
-| 03 | Qwen2.5-1.5B-Instruct + LoRA fine-tune | original train | **88.4%** | 28.6 min on a T4, 1 epoch |
-| 04 | Sentence embeddings + logistic regression | original train | **92.6%** | trains in seconds on a CPU |
+| 01 | Qwen2.5-1.5B-Instruct, prompted only | none | **35.8%** | about 9% of answers were made-up labels |
+| 02 | Qwen2.5-1.5B-Instruct + LoRA fine-tune | original train | **88.4%** | 28.6 min on a T4, 1 epoch |
+| 03 | Sentence embeddings + logistic regression | original train | **92.6%** | trains in seconds on a CPU |
 | 04 | Sentence embeddings + logistic regression | cleaned train | **93.0%** | after fixing 61 label errors |
 
 For reference, the best published results on Banking77 are around 93–94% (on the official test set).
